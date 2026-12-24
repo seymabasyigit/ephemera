@@ -1,0 +1,54 @@
+@media (max-width: 639px), (max-width: 899px) and (orientation: portrait) {
+  .stage-foot, .studio .reg { display: none; }
+  .home { padding-inline: 20px; }
+  .studio[data-open="true"] .home { --view: clamp(150px, 27dvh, 250px); padding: 14px 20px 0; display: block; }
+  .studio[data-open="true"] .top { display: none; }
+  .studio[data-open="true"] .hero { height: var(--view); }
+  .studio[data-open="true"] .stage { width: min(calc((var(--view) - 40px) * 1.65), 100%); padding: 0; }
+  .panel { inset: calc(clamp(150px, 27dvh, 250px) + 22px) 0 0; width: auto; box-shadow: 0 -1px 0 rgba(48,40,34,.12), 0 -18px 40px rgba(48,40,34,.12); }
+  .panel::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 60vh; background: var(--leaf); }
+  .panel-head { padding: 0 20px; } .panel-body { padding: 16px 20px 28px; } .panel-foot { padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
+  .grip { display: grid; place-items: center; height: 22px; margin: 0 -20px; touch-action: none; cursor: grab; } .grip::before { content: ""; width: 44px; height: 4px; background: var(--line); border-radius: 2px; }
+  .panel-bar { min-height: 40px; } .panel h2 { font-size: 24px; }
+  .sent { grid-template: auto auto auto / minmax(0, 1fr); gap: 26px; justify-items: center; }
+  .sent-ticket { width: min(100%, 720px); }
+  .sent-side { width: min(100%, 560px); }
+  .success { width: min(100%, 600px); }
+}
+@media (max-width: 560px) {
+  .plain { display: block; font-size: 17px; text-wrap: balance; }
+  .two { gap: 14px; grid-template-columns: 1.12fr 1fr; } .two input { font-size: 16px !important; } .two label { gap: 8px !important; }
+  .steps button { font-size: 11px; letter-spacing: .02em; }
+  .album { gap: 14px 10px; }
+  .panel-foot .btn { padding-inline: 20px; }
+  .actions { grid-template-columns: 1fr; }
+  .stage { padding: 46px 6px 54px; }
+  .recipient .stage { width: min(430px, 100%); }
+  .chads { left: 85%; top: 72%; }
+  .rsvp { flex-direction: column; width: min(320px, 100%); align-items: stretch; }
+  .rsvp .quiet { justify-content: center; }
+}
+@media (max-width: 359px) {
+  .steps button:not([aria-current]) { font-size: 0 !important; } .steps button { white-space: nowrap; }
+  .two, .send { grid-template-columns: 1fr; } .two { gap: 0; }
+  .say h1 { font-size: 26px; }
+}
+@media (max-width: 639px) and (max-height: 620px) {
+  .home { padding-block: 16px 20px; } .say { padding-top: 10px; } .say::before { margin-bottom: 16px; } .say p { font-size: 15px; line-height: 1.4; margin-top: 10px; }
+  .home .stage { width: min(230px, 100%); padding: 30px 0 34px; }
+  .studio[data-open="true"] .home { --view: 124px; } .studio[data-open="true"] .stage { width: 165px; }
+  .panel { inset: 132px 0 0; }
+}
+/* A phone held sideways keeps the panel at the side. */
+@media (min-width: 640px) and (max-height: 520px) {
+  .studio { --panel: max(400px, 46%); }
+  .stage-foot { display: none; } .sent { align-items: start; } .success { position: sticky; top: 10px; }
+  .home .stage { width: 380px; padding: 34px 0 40px; }
+  .studio[data-open="true"] .home { padding-left: 8px; }
+  .panel-head { padding: 4px 20px 0; } .panel-body { padding: 10px 20px 24px; } .panel-foot { padding: 8px 20px calc(8px + env(safe-area-inset-bottom)); }
+  .panel h2 { font-size: 22px; }
+  .steps button { font-size: 12px !important; min-height: 32px; padding-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

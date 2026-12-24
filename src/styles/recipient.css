@@ -1,0 +1,54 @@
+/* Recipient */
+.recipient { position: relative; min-height: 100svh; background: var(--desk); display: grid; grid-template-rows: 1fr auto; padding: 28px 16px 14px; overflow: clip; }
+.recipient footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 8px; }
+.waiting { align-self: center; justify-self: center; display: grid; justify-items: center; gap: clamp(36px, 7vh, 64px); text-align: center; }
+.waiting h1 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.08; max-width: 11em; }
+.envelope { position: relative; width: min(540px, 90vw); aspect-ratio: 600 / 390; border: 0; padding: 0; background: none; perspective: 1400px; filter: drop-shadow(0 2px 2px rgba(48,40,34,.16)) drop-shadow(0 22px 30px rgba(48,40,34,.18)); -webkit-tap-highlight-color: transparent; }
+.env-svg { display: block; width: 100%; height: auto; }
+.env-face { position: absolute; inset: 0; display: block; perspective: 1200px; }
+.env-face > .env-svg, .env-ticket, .env-flap { position: absolute; }
+.env-face > .env-svg { inset: 0; }
+/* Closed envelope: it drifts, then gives a small shake, as if asking to be opened. */
+@keyframes beckon {
+  0%, 100% { transform: none; }
+  22% { transform: translateY(-12px) rotate(1.6deg); }
+  46% { transform: translateY(0) rotate(-1.2deg); }
+  64% { transform: translateY(-9px) rotate(.6deg); }
+  69% { transform: translateY(-10px) rotate(-2.4deg); }
+  74% { transform: translateY(-10px) rotate(2.2deg); }
+  79% { transform: translateY(-8px) rotate(-1.4deg); }
+  85% { transform: translateY(-5px) rotate(.7deg); }
+}
+.env-face > .env-svg:only-child { animation: beckon 6.5s ease-in-out 1s infinite; }
+.env-ticket { left: 9%; right: 9%; top: 17%; z-index: 1; }
+.env-ticket svg, .env-flap svg { display: block; width: 100%; height: auto; }
+.env-face > .env-front { z-index: 2; }
+.env-flap { inset: 0 0 auto; transform-origin: 50% 0; }
+
+.opened { align-self: center; width: 100%; display: grid; justify-items: center; gap: 28px; padding: 24px 0; }
+.recipient .stage { position: relative; padding: 0; width: min(860px, 100%, max(620px, 96svh)); }
+.answer { scroll-margin: 28px; }
+.tear { position: relative; width: 100%; }
+.tear .body { position: absolute; left: 0; top: 0; }
+.piece { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.piece canvas { filter: drop-shadow(0 1px 1px rgba(48,40,34,.18)) drop-shadow(0 8px 12px rgba(48,40,34,.16)); pointer-events: none; }
+.grab { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.grab:active { cursor: grabbing; }
+.play { position: absolute; border: 0; background: none; border-radius: 50%; }
+.play:focus-visible { border-radius: 50%; outline-offset: -2px; }
+.scrub { position: absolute; }
+.scrub input { width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.scrub:focus-within:has(:focus-visible) { outline: 2px solid var(--focus); }
+.under { position: absolute; top: 100%; left: 0; right: 0; text-align: center; }
+.after .record { justify-content: center; max-width: 720px; margin-top: 18px; }
+.after { display: grid; justify-items: center; gap: 16px; text-align: center; }
+.rsvp { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 18px; }
+.answer h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.1; }
+.answer p { margin-top: 6px; }
+.chads { position: absolute; left: 64%; top: 84%; pointer-events: none; }
+.chads i { position: absolute; border-radius: 50%; }
+
+.status { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; justify-items: center; padding: 22px 20px; text-align: center; }
+.status > div { align-self: center; display: grid; justify-items: center; gap: 18px; max-width: 32em; }
+.status h1 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.08; }
+
